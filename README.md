@@ -88,10 +88,6 @@ The touch data is read with `IOHIDManager`. Taps and drags are posted as mouse e
 scroll events with trackpad-style phases. Pinch and rotate are posted as undocumented gesture events (type 29);
 these could change in a future macOS release. Swipes press the existing system keyboard shortcuts.
 
-## The icon
-
-`icon/make_icon_v06.swift` draws the icon (option A). Run `swift icon/make_icon_v06.swift icon` to regenerate it.
-
 ## Credits
 
 The pinch gesture event recipe follows [Touch-Up](https://github.com/shueber/Touch-Up) by Sebastian Hueber (MIT).
