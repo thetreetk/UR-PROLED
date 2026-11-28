@@ -44,6 +44,16 @@ Requires macOS 13 or later and the Swift toolchain (Xcode Command Line Tools).
 **Yours doesn't work yet?** [Open an issue](https://github.com/thetreetk/UR-PROLED/issues) with your screen's model
 and USB ID. Fixing it for one screen fixes it for everyone who has the same one.
 
+## LG webOS touch monitors (USB-C)
+
+LG's touch-enabled webOS smart monitors, such as the **Swing (32U889SA)**, trip up a lot of people. In our testing:
+
+- **Touch only arrives over USB-C.** If the monitor gets video over HDMI or DisplayPort, you see the picture but touch does nothing. LG's own help screen says the same.
+- **LG lists touch for Windows PCs.** On a Mac, a single USB-C cable carrying video makes the monitor's touch controller show up, but macOS ignores it. UR-PROLED fixes that part.
+- **The source needs USB-C video output.** Devices without it, such as a Raspberry Pi 5, can't get touch from these monitors.
+
+So: connect the monitor to your Mac with one USB-C cable that carries video, then install UR-PROLED.
+
 ---
 
 [Technical notes](docs/TECHNICAL.md) · [MIT License](LICENSE)
