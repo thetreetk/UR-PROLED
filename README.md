@@ -39,6 +39,10 @@ invert_scroll         = no             # yes = scroll the other way
 
 Read the note, change the value, save. It works straight away, with nothing to restart.
 
+**See the whole file:** [`config`](config) is exactly the settings file UR-PROLED creates for you, notes and all.
+[Download it](https://raw.githubusercontent.com/thetreetk/UR-PROLED/main/config) to look it over, or to set it up
+before you install: save it as `config` in a folder named `ur-proled` inside `~/.config`.
+
 - **Open the file:** paste `open -e ~/.config/ur-proled/config` into Terminal, or run `ur-proled --settings` if you
   installed with Homebrew. It opens in TextEdit.
 - **Write shortcuts the way you'd say them:** `ctrl+up`, `cmd+shift+4`, `f11`.

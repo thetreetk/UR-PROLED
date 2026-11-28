@@ -34,6 +34,8 @@ The file is `$XDG_CONFIG_HOME/ur-proled/config`, which is `~/.config/ur-proled/c
   the punctuation keys `- = [ ] ; ' , . / \` and the backtick.
 - Switches and speeds: `invert_scroll`, `scroll_coasting`, `pinch_zoom`, `rotate`, `flip_rotate` take `yes` or `no`;
   `scroll_speed` and `pinch_speed` take a number.
+- [`config`](../config) in this repository is the default file. It is generated from the program, so if the
+  defaults change, regenerate it: `XDG_CONFIG_HOME=$(mktemp -d) sh -c '.build/release/ur-proled --list >/dev/null && cp "$XDG_CONFIG_HOME/ur-proled/config" config'`.
 - The file is watched, so saving it applies the change at once. A line that can't be read is skipped and logged;
   everything else still applies, and missing lines fall back to the defaults.
 
