@@ -98,6 +98,9 @@ Touch screens with the **MFTouch** touch controller (USB ID `284B:8301`). To che
 Tested on the **LG Smart Monitor Swing (32U889SA)** with an Apple Silicon Mac on macOS 27. Other touch controllers
 aren't supported yet; the [technical notes](docs/TECHNICAL.md) show what would need to change.
 
+Have an LG Smart Monitor Swing and touch isn't working? See [what we found](docs/LG-SWING-TOUCH.md) about which
+cables and computers give you touch.
+
 Building it needs the Swift toolchain (Xcode Command Line Tools).
 
 ---
