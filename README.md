@@ -4,7 +4,7 @@
 
 <p align="center"><b>Adds touch to your macOS.</b></p>
 
-<p align="center"><b>Touchscreen plugged into your Mac, but touching it does nothing?</b><br>macOS ignores most external touchscreens. UR-PROLED fixes that: install it once and your screen<br>works like a giant trackpad you can reach out and touch.</p>
+<p align="center"><b>Touchscreen plugged into your Mac, but touching it does nothing?</b><br>macOS ignores most external touchscreens. UR-PROLED fixes that: install it once and your screen<br>responds to every tap, swipe and pinch.</p>
 
 ## Everything you already know
 

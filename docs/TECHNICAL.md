@@ -56,5 +56,5 @@ over HDMI or DisplayPort.
 ## How it works
 
 The touch data is read with `IOHIDManager`. Taps and drags are posted as mouse events, and scrolling as pixel
-scroll events with trackpad-style phases. Pinch and rotate are posted as undocumented gesture events (type 29);
+scroll events with begin/change/end phases, like native scrolling. Pinch and rotate are posted as undocumented gesture events (type 29);
 these could change in a future macOS release. Swipes press the existing system keyboard shortcuts.

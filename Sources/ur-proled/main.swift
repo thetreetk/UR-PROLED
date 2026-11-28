@@ -2,7 +2,7 @@ import Foundation
 import IOKit.hid
 import ApplicationServices
 
-// UR-PROLED: turns a USB HID multitouch screen into a macOS trackpad-style input device.
+// UR-PROLED: adds touch to macOS for USB HID multitouch screens.
 //
 //   1 finger   click, drag          2 fingers  scroll (with coasting), pinch zoom, rotate
 //   2-finger tap   right click      3 fingers  swipe: Mission Control, App Expose, Spaces
@@ -84,7 +84,7 @@ func click(_ down: CGEventType, _ up: CGEventType, _ p: CGPoint, _ button: CGMou
     DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) { post(up, p, button) }
 }
 
-// Scroll events (pixel units, with trackpad-style phases)
+// Scroll events (pixel units, with begin/change/end phases like native scrolling)
 var accX = 0.0, accY = 0.0
 func sendScroll(dx: Double, dy: Double, phase: Int64, momentum: Int64, at p: CGPoint) {
     accX += dx; accY += dy
@@ -239,7 +239,7 @@ func updateTwo() {
         }
     }
     if rotating {
-        // screen y points down, so a clockwise turn increases the angle; the trackpad reports counter-clockwise as positive
+        // screen y points down, so a clockwise turn increases the angle; macOS gesture events report counter-clockwise as positive
         let deg = -angleDiff(a, rotLast) * 180 / .pi * rotSign
         rotLast = a
         if deg != 0 { rotate(deg, phase: 2, at: c) }
