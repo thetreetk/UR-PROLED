@@ -26,7 +26,7 @@ import ApplicationServices
 
 let args = Array(CommandLine.arguments.dropFirst())
 setvbuf(stdout, nil, _IOLBF, 0)
-let VERSION = "1.2.0"
+let VERSION = "1.2.1"
 if args.contains("--version") { print("ur-proled \(VERSION)"); exit(0) }
 func opt(_ n: String) -> String? { if let i = args.firstIndex(of: n), i + 1 < args.count { return args[i + 1] }; return nil }
 func hexOpt(_ n: String) -> Int? { opt(n).flatMap { Int($0.replacingOccurrences(of: "0x", with: ""), radix: 16) } }
@@ -327,6 +327,17 @@ func startMomentum(vx: Double, vy: Double, at p: CGPoint) {
     }
 }
 
+// After a shortcut, tell macOS each modifier key was let go; otherwise it keeps them held (Control + tap = right-click).
+let modifierKeys: [(CGEventFlags, CGKeyCode)] = [(.maskControl, 59), (.maskAlternate, 58), (.maskCommand, 55), (.maskShift, 56), (.maskSecondaryFn, 63)]
+func releaseModifiers(_ src: CGEventSource?, _ flags: CGEventFlags) {
+    var left = flags.subtracting(.maskNumericPad)
+    for (mask, key) in modifierKeys where left.contains(mask) {
+        left.remove(mask)
+        let r = CGEvent(keyboardEventSource: src, virtualKey: key, keyDown: false)
+        r?.type = .flagsChanged; r?.flags = left; r?.post(tap: .cghidEventTap)
+    }
+}
+
 // Runs whatever a gesture points at in the settings file.
 func perform(_ gesture: String, at p: CGPoint) {
     let action = actions[gesture] ?? .none
@@ -349,6 +360,7 @@ func perform(_ gesture: String, at p: CGPoint) {
             usleep(50000)
             let up = CGEvent(keyboardEventSource: src, virtualKey: code, keyDown: false)
             up?.flags = flags; up?.post(tap: .cghidEventTap)
+            releaseModifiers(src, flags)
         }
     }
 }
