@@ -2,7 +2,7 @@
 
 <h1 align="center">UR-PROLED</h1>
 
-<p align="center"><b>Adds touch to your touchscreen.</b></p>
+<p align="center"><b>Adds touch to your macOS.</b></p>
 
 <p align="center">Your Mac doesn't know your touchscreen can feel a finger. UR-PROLED teaches it, and the screen<br>behaves like a giant trackpad you can reach out and touch.</p>
 
