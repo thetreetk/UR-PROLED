@@ -40,7 +40,7 @@ Keep those switched on in **System Settings > Keyboard > Keyboard Shortcuts**.
 
 Now touch your screen.
 
-## Why you'll like it
+## Benefits
 
 - **Set it and forget it.** It starts at login, finds your touch screen by itself and picks up again after you unplug it.
 - **Tiny, free and open.** Pure Swift, no dependencies, no drivers to install, MIT licensed.
