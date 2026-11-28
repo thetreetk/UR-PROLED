@@ -4,7 +4,7 @@
 
 <p align="center"><b>Adds touch to your macOS.</b></p>
 
-<p align="center">Your Mac doesn't know your touchscreen can feel a finger. UR-PROLED teaches it, and the screen<br>behaves like a giant trackpad you can reach out and touch.</p>
+<p align="center"><b>Touchscreen plugged into your Mac, but touching it does nothing?</b><br>macOS ignores most external touchscreens. UR-PROLED fixes that: install it once and your screen<br>works like a giant trackpad you can reach out and touch.</p>
 
 ## Everything you already know
 
@@ -40,6 +40,9 @@ Built and tested on the **LG Smart Monitor Swing**. Other USB HID touchscreens o
 [technical notes](docs/TECHNICAL.md) explain how to point UR-PROLED at yours.
 
 Requires macOS 13 or later and the Swift toolchain (Xcode Command Line Tools).
+
+**Yours doesn't work yet?** [Open an issue](https://github.com/thetreetk/UR-PROLED/issues) with your screen's model
+and USB ID. Fixing it for one screen fixes it for everyone who has the same one.
 
 ---
 
