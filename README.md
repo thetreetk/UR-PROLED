@@ -41,9 +41,6 @@ Built and tested on the **LG Smart Monitor Swing**. Other USB HID touchscreens o
 
 Requires macOS 13 or later and the Swift toolchain (Xcode Command Line Tools).
 
-**Yours doesn't work yet?** [Open an issue](https://github.com/thetreetk/UR-PROLED/issues) with your screen's model
-and USB ID. Fixing it for one screen fixes it for everyone who has the same one.
-
 ---
 
 [Technical notes](docs/TECHNICAL.md) · [MIT License](LICENSE)
