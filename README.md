@@ -2,7 +2,7 @@
 
 <h1 align="center">UR-PROLED</h1>
 
-<p align="center">Make any USB touchscreen work like a Mac trackpad.</p>
+<p align="center">Adds touch to your touchscreen.</p>
 
 macOS ignores external touchscreens. UR-PROLED is a small background tool that reads your screen's touch
 data and turns it into the gestures you already know from a trackpad.
