@@ -1,0 +1,13 @@
+.build/
+*.log
+.DS_Store
+
+# icon drafts (kept locally, not published)
+icon/icon.png
+icon/icon_v0*.png
+icon/compare_v06.png
+icon/make_icon.swift
+icon/make_icon_v02.swift
+icon/make_icon_v03.swift
+icon/make_icon_v04.swift
+icon/make_icon_v05.swift
