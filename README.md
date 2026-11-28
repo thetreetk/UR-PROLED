@@ -2,9 +2,9 @@
 
 <h1 align="center">UR-PROLED</h1>
 
-<p align="center"><b>Adds touch to your macOS.</b></p>
+<p align="center"><b>Adds touch to your Mac.</b></p>
 
-<p align="center"><b>Touchscreen plugged into your Mac, but touching it does nothing?</b><br>macOS ignores most external touchscreens. UR-PROLED fixes that: install it once and your screen<br>works like a multi-touch display.</p>
+<p align="center"><b>Touchscreen plugged into your Mac, but touching it does nothing?</b><br>macOS ignores most external touchscreens. UR-PROLED fixes that for the LG Smart Monitor Swing:<br>install it once and your screen works like a multi-touch display.</p>
 
 ## Everything you already know
 
@@ -17,29 +17,41 @@
 | Swipe with three fingers | Mission Control, App Exposé, switch Spaces |
 | Pinch or spread with four | Apps, Show Desktop |
 
+The three- and four-finger gestures use the macOS keyboard shortcuts for Mission Control, App Exposé and Spaces.
+Keep those switched on in **System Settings > Keyboard > Keyboard Shortcuts**.
+
 ## Set it up in a minute
 
-```sh
-git clone https://github.com/thetreetk/UR-PROLED.git
-cd UR-PROLED
-scripts/install.sh
-```
+1. Connect the monitor to your Mac with **one USB-C cable that carries video**. Touch does not work over HDMI or DisplayPort.
+2. Install it:
 
-Then switch on UR-PROLED under **System Settings > Privacy & Security** for *Accessibility* and *Input Monitoring*,
-and touch your screen. That's it.
+   ```sh
+   git clone https://github.com/thetreetk/UR-PROLED.git
+   cd UR-PROLED
+   scripts/install.sh
+   ```
+
+3. Switch on `ur-proled` under **System Settings > Privacy & Security** for *Accessibility* and *Input Monitoring*.
+4. Restart it so the permissions take effect:
+
+   ```sh
+   launchctl kickstart -k gui/$(id -u)/com.ur-proled.agent
+   ```
+
+Now touch your screen.
 
 ## Why you'll like it
 
-- **It feels native.** Coasting scroll, pinch and rotate, and the swipes you already use.
 - **Set it and forget it.** It starts at login, finds your touch screen by itself and picks up again after you unplug it.
 - **Tiny, free and open.** Pure Swift, no dependencies, no drivers to install, MIT licensed.
 
 ## Works with
 
-Built and tested on the **LG Smart Monitor Swing**. Other USB HID touchscreens often work too; the
-[technical notes](docs/TECHNICAL.md) explain how to point UR-PROLED at yours.
+Built for and tested on the **LG Smart Monitor Swing (32U889SA)** with an Apple Silicon Mac on macOS 27.
+Other screens and older macOS versions are untested and not supported. If you want to adapt it yourself, the
+[technical notes](docs/TECHNICAL.md) show what to change.
 
-Requires macOS 13 or later and the Swift toolchain (Xcode Command Line Tools).
+Building it needs the Swift toolchain (Xcode Command Line Tools).
 
 ---
 
