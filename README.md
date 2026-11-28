@@ -44,7 +44,7 @@ Read the note, change the value, save. It works straight away, with nothing to r
 - **Write shortcuts the way you'd say them:** `ctrl+up`, `cmd+shift+4`, `f11`.
 - **Other choices:** `none` switches a gesture off, `right_click` right-clicks, `open Notes` opens an app.
 - **Typos are safe:** a line that doesn't make sense is skipped, and everything else keeps working.
-- **Or just ask:** it's one short plain-text file, so your AI assistant can read it and make the change for you.
+- **AI friendly:** it's one short plain-text file, so your AI assistant can read it and make the change for you.
 
 ## Set it up in a minute
 
