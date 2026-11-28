@@ -9,8 +9,7 @@ import ApplicationServices
 //   4 fingers  pinch: Apps, spread: Show Desktop
 //
 // Pinch and rotate are posted as undocumented gesture events (type 29). The pinch field recipe follows
-// Touch-Up (https://github.com/shueber/Touch-Up, MIT). Rotate values were captured from a Magic Trackpad.
-//
+// Touch-Up (https://github.com/shueber/Touch-Up, MIT).//
 // Usage: ur-proled [--list] [--dry] [--seconds N] [--display <id>] [--vendor <hex>]
 //                       [--vid <hex>] [--pid <hex>] [--xmax N] [--ymax N]
 //                       [--gain G] [--zoom Z] [--invert] [--flip-rotate]

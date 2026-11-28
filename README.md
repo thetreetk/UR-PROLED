@@ -91,7 +91,7 @@ these could change in a future macOS release. Swipes press the existing system k
 ## Credits
 
 The pinch gesture event recipe follows [Touch-Up](https://github.com/shueber/Touch-Up) by Sebastian Hueber (MIT).
-The rotate event values were captured from a Magic Trackpad. Everything else is original.
+Everything else is original.
 
 ## License
 
