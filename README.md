@@ -16,9 +16,14 @@
 | Tap with two fingers | Right-click |
 | Swipe with three fingers | Mission Control, App Exposé, switch Spaces |
 | Pinch or spread with four | Apps, Show Desktop |
+| Tap with five fingers | Show or hide the on-screen keyboard |
 
 The three- and four-finger gestures use the macOS keyboard shortcuts for Mission Control, App Exposé and Spaces.
 Keep those switched on in **System Settings > Keyboard > Keyboard Shortcuts**.
+
+The five-finger tap presses Option-Command-F5, the macOS Accessibility Shortcut. In **System Settings >
+Accessibility > Shortcut**, leave only **Accessibility Keyboard** ticked so the tap shows or hides the keyboard
+straight away.
 
 ## Set it up in a minute
 

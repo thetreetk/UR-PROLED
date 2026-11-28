@@ -7,6 +7,7 @@ import ApplicationServices
 //   1 finger   click, drag          2 fingers  scroll (with coasting), pinch zoom, rotate
 //   2-finger tap   right click      3 fingers  swipe: Mission Control, App Expose, Spaces
 //   4 fingers  pinch: Apps, spread: Show Desktop
+//   5-finger tap   show or hide the Accessibility Keyboard (Option-Command-F5)
 //
 // Pinch and rotate are posted as undocumented gesture events (type 29). The pinch field recipe follows
 // Touch-Up (https://github.com/shueber/Touch-Up, MIT).
@@ -158,6 +159,21 @@ func openApps() {
     try? p.run()
 }
 
+// Five-finger tap: Option-Command-F5 toggles the Accessibility Keyboard directly when it is the only
+// feature ticked in System Settings > Accessibility > Shortcut.
+func toggleKeyboard() {
+    if dry { print("  key Option-Command-F5 (keyboard)"); return }
+    let f: CGEventFlags = [.maskCommand, .maskAlternate, .maskSecondaryFn]
+    DispatchQueue.global().async {
+        let src = CGEventSource(stateID: .hidSystemState)
+        let down = CGEvent(keyboardEventSource: src, virtualKey: 96, keyDown: true)
+        down?.flags = f; down?.post(tap: .cghidEventTap)
+        usleep(50000)
+        let up = CGEvent(keyboardEventSource: src, virtualKey: 96, keyDown: false)
+        up?.flags = f; up?.post(tap: .cghidEventTap)
+    }
+}
+
 enum Mode { case idle, pending, drag, two, multi, ignore }
 var mode = Mode.idle
 var fingers: [UInt8: CGPoint] = [:]
@@ -167,6 +183,7 @@ var pinching = false, twoD0 = 0.0, pinchLast = 0.0
 var rotating = false, twoA0 = 0.0, rotLast = 0.0
 var samples: [(t: Double, dx: Double, dy: Double)] = []
 var mN = 0, mC = CGPoint.zero, mR = 0.0, mFired = false
+var mMax = 0, mT5 = 0.0, mC5 = CGPoint.zero, mMoved5 = false
 
 func radius() -> Double {
     let c = centroid()
@@ -174,6 +191,21 @@ func radius() -> Double {
 }
 func beginMulti() {
     mode = .multi; mFired = false; mN = fingers.count; mC = centroid(); mR = radius()
+    mMax = fingers.count; mMoved5 = false
+    if mMax >= 5 { mT5 = now(); mC5 = centroid() }
+}
+/// Five fingers down and lifted again without sliding = tap.
+func checkFive() {
+    let n = fingers.count
+    if n >= 5 {
+        if mMax < 5 { mT5 = now(); mC5 = centroid() }
+        else if dist(centroid(), mC5) > 40 { mMoved5 = true }
+    }
+    if n > mMax { mMax = n }
+    if mMax >= 5 && n < mMax && !mFired {
+        mFired = true
+        if !mMoved5 && now() - mT5 < 0.6 { toggleKeyboard() }
+    }
 }
 func updateMulti() {
     let n = fingers.count
@@ -190,7 +222,7 @@ func updateMulti() {
             else { dx < 0 ? key(124, [.maskControl, .maskSecondaryFn], "ctrl+right (next Space)")
                           : key(123, [.maskControl, .maskSecondaryFn], "ctrl+left (previous Space)") }
         }
-    } else if n >= 4 && mR > 1 {
+    } else if n == 4 && mMax < 5 && mR > 1 {
         let ratio = radius() / mR
         if ratio < 0.78 { mFired = true; openApps() }
         else if ratio > 1.28 { mFired = true; key(103, [.maskSecondaryFn], "F11 (Show Desktop)") }
@@ -298,6 +330,7 @@ func step() {
         else if n >= 3 && !scrolling && !pinching && !rotating { beginMulti() }
         else { endTwo(); mode = n == 0 ? .idle : .ignore }
     case .multi:
+        checkFive()
         if n >= 3 { updateMulti() } else { mode = n == 0 ? .idle : .ignore }
     case .ignore:
         if n == 0 { mode = .idle }
