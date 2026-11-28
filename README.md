@@ -26,33 +26,25 @@ The five-finger tap presses Option-Command-F5, the macOS Accessibility Shortcut.
 Accessibility > Shortcut**, leave only **Accessibility Keyboard** ticked so the tap shows or hides the keyboard
 straight away.
 
-## Make it yours: one easy settings file
+## Make it yours
 
-Every swipe and tap points at a keyboard shortcut, written out in plain words in one settings file. Change any of
-them to your own shortcut, or switch them off. No coding, and nothing extra running.
-
-1. Open the settings file in TextEdit:
-
-   ```sh
-   open -e ~/.config/ur-proled/config
-   ```
-
-   Installed with Homebrew? `ur-proled --settings` does the same.
-2. Change a line and save. It takes effect straight away; there's nothing to restart.
-
-A few lines from the file:
+Want three fingers to do something else? Every gesture is one line in a short settings file, in plain words:
 
 ```
 three_finger_swipe_up = ctrl+up        # Mission Control
 three_finger_tap      = none           # free to use
 four_finger_pinch     = open Apps      # opens an app by name
 invert_scroll         = no             # yes = scroll the other way
-scroll_speed          = 1.5            # higher is faster
 ```
 
-Every setting has a note above it explaining what it does. Shortcuts are written like `ctrl+up`, `cmd+shift+4` or
-`f11`; you can also use `none`, `right_click`, or `open` followed by an app's name. If a line has a typo, UR-PROLED
-skips just that line and keeps the rest.
+Read the note, change the value, save. It works straight away, with nothing to restart.
+
+- **Open the file:** paste `open -e ~/.config/ur-proled/config` into Terminal, or run `ur-proled --settings` if you
+  installed with Homebrew. It opens in TextEdit.
+- **Write shortcuts the way you'd say them:** `ctrl+up`, `cmd+shift+4`, `f11`.
+- **Other choices:** `none` switches a gesture off, `right_click` right-clicks, `open Notes` opens an app.
+- **Typos are safe:** a line that doesn't make sense is skipped, and everything else keeps working.
+- **Or just ask:** it's one short plain-text file, so your AI assistant can read it and make the change for you.
 
 ## Set it up in a minute
 
@@ -88,6 +80,7 @@ Then allow it as in step 3 and restart it with `launchctl kickstart -k gui/$(id 
 
 ## Benefits
 
+- **Easy to make your own.** Every gesture is one plain line you can change and save.
 - **Set it and forget it.** It starts at login, finds your touch screen by itself and picks up again after you unplug it.
 - **Tiny, free and open.** Pure Swift, no dependencies, no drivers to install, MIT licensed.
 
