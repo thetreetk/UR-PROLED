@@ -12,7 +12,7 @@ import ApplicationServices
 // Pinch and rotate are posted as undocumented gesture events (type 29). The pinch field recipe follows
 // Touch-Up (https://github.com/shueber/Touch-Up, MIT).
 //
-// Usage: ur-proled [--list] [--dry] [--seconds N] [--display <id>] [--vendor <hex>]
+// Usage: ur-proled [--version] [--list] [--dry] [--seconds N] [--display <id>] [--vendor <hex>]
 //                       [--vid <hex>] [--pid <hex>] [--xmax N] [--ymax N]
 //                       [--gain G] [--zoom Z] [--invert] [--flip-rotate]
 //   --vid/--pid      USB ID of the touchscreen (default 284B:8301, LG Smart Monitor Swing 32U889SA)
@@ -22,6 +22,8 @@ import ApplicationServices
 //   --dry            print what would be posted, post nothing
 
 let args = Array(CommandLine.arguments.dropFirst())
+let VERSION = "1.1.0"
+if args.contains("--version") { print("ur-proled \(VERSION)"); exit(0) }
 func opt(_ n: String) -> String? { if let i = args.firstIndex(of: n), i + 1 < args.count { return args[i + 1] }; return nil }
 func hexOpt(_ n: String) -> Int? { opt(n).flatMap { Int($0.replacingOccurrences(of: "0x", with: ""), radix: 16) } }
 let VID = hexOpt("--vid") ?? 0x284B, PID = hexOpt("--pid") ?? 0x8301
