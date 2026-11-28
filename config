@@ -1,0 +1,33 @@
+# UR-PROLED settings
+#
+# Each gesture points at a keyboard shortcut. Change it to your own shortcut, or to none to switch it off.
+# Save this file and the change takes effect right away. No restart needed.
+#
+# Write shortcuts like:   ctrl+up    cmd+shift+4    opt+cmd+f5    f11    cmd+space
+#   Modifier keys:  cmd  opt  ctrl  shift  fn
+#   Other keys:     a-z  0-9  f1-f20  up down left right  space return tab escape delete
+#                   home end pageup pagedown
+# Other choices:    none          do nothing
+#                   right_click   right-click where your fingers are
+#                   open Notes    open an app by its name
+
+# --- Swipes and taps (yours to change) ---
+three_finger_swipe_up    = ctrl+up        # Mission Control
+three_finger_swipe_down  = ctrl+down      # App Exposé
+three_finger_swipe_left  = ctrl+right     # next Space
+three_finger_swipe_right = ctrl+left      # previous Space
+four_finger_pinch        = open Apps      # Apps (it has no shortcut, so this opens the app)
+four_finger_spread       = f11            # Show Desktop
+five_finger_tap          = opt+cmd+f5     # on-screen keyboard (see the README)
+two_finger_tap           = right_click
+three_finger_tap         = none           # free to use
+four_finger_tap          = none           # free to use
+
+# --- Built-in motions (adjust, or switch off) ---
+invert_scroll   = no      # yes = scroll the other way
+scroll_speed    = 1.5     # higher is faster
+scroll_coasting = yes     # keep scrolling for a moment after a quick flick
+pinch_zoom      = yes     # two-finger pinch zooms
+pinch_speed     = 4       # higher is faster
+rotate          = yes     # two-finger twist rotates
+flip_rotate     = no      # yes = rotate the other way
