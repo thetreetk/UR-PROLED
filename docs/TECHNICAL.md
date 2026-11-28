@@ -9,11 +9,33 @@
 --display <id>            force a display instead of auto-detecting it
 --gain G                  scroll speed (default 1.5)         --zoom Z   pinch speed (default 4)
 --invert                  reverse scroll direction           --flip-rotate   reverse rotation
---dry   --list   --seconds N
+--settings                open the settings file in TextEdit (creates it first if needed)
+--config <file>           use this settings file instead of the default
+--list                    show the target display and the active settings, then exit
+--dry   --seconds N   --version
 ```
+
+Options given on the command line win over the settings file.
 
 UR-PROLED finds the touch monitor's screen by display vendor, including when that monitor is mirroring another
 display, and reconnects on its own if the monitor is unplugged or goes to sleep.
+
+## Settings file
+
+The file is `$XDG_CONFIG_HOME/ur-proled/config`, which is `~/.config/ur-proled/config` unless you set
+`XDG_CONFIG_HOME`. It is created with the defaults and a note for every line the first time UR-PROLED runs.
+
+- Format: one `name = value` per line; `#` starts a comment.
+- Gestures (`three_finger_swipe_up/down/left/right`, `four_finger_pinch`, `four_finger_spread`, `two_finger_tap`,
+  `three_finger_tap`, `four_finger_tap`, `five_finger_tap`) take a shortcut such as `ctrl+up`, `cmd+shift+4` or
+  `opt+cmd+f5`, or `none`, `right_click`, or `open <App name>`.
+- Modifiers: `cmd`, `opt` (or `alt`), `ctrl`, `shift`, `fn`. Keys: `a`-`z`, `0`-`9`, `f1`-`f20`, `up`, `down`, `left`,
+  `right`, `space`, `return`, `tab`, `escape`, `delete`, `forwarddelete`, `home`, `end`, `pageup`, `pagedown`, and
+  the punctuation keys `- = [ ] ; ' , . / \` and the backtick.
+- Switches and speeds: `invert_scroll`, `scroll_coasting`, `pinch_zoom`, `rotate`, `flip_rotate` take `yes` or `no`;
+  `scroll_speed` and `pinch_speed` take a number.
+- The file is watched, so saving it applies the change at once. A line that can't be read is skipped and logged;
+  everything else still applies, and missing lines fall back to the defaults.
 
 ## Build and run by hand
 

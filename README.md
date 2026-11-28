@@ -17,6 +17,7 @@
 | Swipe with three fingers | Mission Control, App Exposé, switch Spaces |
 | Pinch or spread with four | Apps, Show Desktop |
 | Tap with five fingers | Show or hide the on-screen keyboard |
+| Tap with three or four fingers | Nothing yet: yours to choose |
 
 The three- and four-finger gestures use the macOS keyboard shortcuts for Mission Control, App Exposé and Spaces.
 Keep those switched on in **System Settings > Keyboard > Keyboard Shortcuts**.
@@ -25,25 +26,65 @@ The five-finger tap presses Option-Command-F5, the macOS Accessibility Shortcut.
 Accessibility > Shortcut**, leave only **Accessibility Keyboard** ticked so the tap shows or hides the keyboard
 straight away.
 
+## Make it yours: one easy settings file
+
+Every swipe and tap points at a keyboard shortcut, written out in plain words in one settings file. Change any of
+them to your own shortcut, or switch them off. No coding, and nothing extra running.
+
+1. Open the settings file in TextEdit:
+
+   ```sh
+   open -e ~/.config/ur-proled/config
+   ```
+
+   Installed with Homebrew? `ur-proled --settings` does the same.
+2. Change a line and save. It takes effect straight away; there's nothing to restart.
+
+A few lines from the file:
+
+```
+three_finger_swipe_up = ctrl+up        # Mission Control
+three_finger_tap      = none           # free to use
+four_finger_pinch     = open Apps      # opens an app by name
+invert_scroll         = no             # yes = scroll the other way
+scroll_speed          = 1.5            # higher is faster
+```
+
+Every setting has a note above it explaining what it does. Shortcuts are written like `ctrl+up`, `cmd+shift+4` or
+`f11`; you can also use `none`, `right_click`, or `open` followed by an app's name. If a line has a typo, UR-PROLED
+skips just that line and keeps the rest.
+
 ## Set it up in a minute
 
 1. Connect the monitor to your Mac with **one USB-C cable that carries video**. Touch does not work over HDMI or DisplayPort.
-2. Install it:
+2. Install it with [Homebrew](https://brew.sh):
 
    ```sh
-   git clone https://github.com/thetreetk/UR-PROLED.git
-   cd UR-PROLED
-   scripts/install.sh
+   brew install thetreetk/tap/ur-proled
+   brew services start ur-proled
    ```
 
 3. Switch on `ur-proled` under **System Settings > Privacy & Security** for *Accessibility* and *Input Monitoring*.
 4. Restart it so the permissions take effect:
 
    ```sh
-   launchctl kickstart -k gui/$(id -u)/com.ur-proled.agent
+   brew services restart ur-proled
    ```
 
 Now touch your screen.
+
+<details>
+<summary>Prefer not to use Homebrew?</summary>
+
+```sh
+git clone https://github.com/thetreetk/UR-PROLED.git
+cd UR-PROLED
+scripts/install.sh
+```
+
+Then allow it as in step 3 and restart it with `launchctl kickstart -k gui/$(id -u)/com.ur-proled.agent`.
+`scripts/uninstall.sh` removes it.
+</details>
 
 ## Benefits
 

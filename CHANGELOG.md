@@ -2,6 +2,20 @@
 
 All notable changes to UR-PROLED are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [1.2.0] - 2026-11-28
+
+### Added
+- Settings file at `~/.config/ur-proled/config`, created on first run with a plain-English note for every line.
+  Every swipe and tap points at a keyboard shortcut you can change, set to `none`, `right_click` or `open <App>`.
+  Saving the file applies it straight away.
+- New gestures you can assign: three-finger tap and four-finger tap (off by default).
+- Switches for scroll direction, scroll coasting, pinch zoom and rotate, and speeds for scrolling and pinching.
+- `--settings` opens the settings file in TextEdit; `--config <file>` uses a different file; `--list` shows the active
+  settings.
+
+### Changed
+- Default behavior is the same as 1.1.0; it now comes from the settings file instead of being fixed in the code.
+
 ## [1.1.0] - 2026-11-28
 
 ### Added
@@ -19,5 +33,6 @@ All notable changes to UR-PROLED are listed here. Versions follow [Semantic Vers
   three-finger swipes and four-finger gestures.
 - Runs at login, finds the touch monitor's screen by itself and reconnects after unplugging.
 
+[1.2.0]: https://github.com/thetreetk/UR-PROLED/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/thetreetk/UR-PROLED/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/thetreetk/UR-PROLED/releases/tag/v1.0.0
