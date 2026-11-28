@@ -4,7 +4,7 @@
 
 <p align="center"><b>Adds touch to your Mac.</b></p>
 
-<p align="center"><b>Touchscreen plugged into your Mac, but touching it does nothing?</b><br>macOS ignores most external touchscreens. UR-PROLED fixes that for the LG Smart Monitor Swing:<br>install it once and your screen works like a multi-touch display.</p>
+<p align="center"><b>Touchscreen plugged into your Mac, but touching it does nothing?</b><br>macOS ignores most external touchscreens. UR-PROLED fixes that for screens with the <b>MFTouch</b> touch controller:<br>install it once and your screen works like a multi-touch display.</p>
 
 ## Everything you already know
 
@@ -48,7 +48,8 @@ Read the note, change the value, save. It works straight away, with nothing to r
 
 ## Set it up in a minute
 
-1. Connect the monitor to your Mac with **one USB-C cable that carries video**. Touch does not work over HDMI or DisplayPort.
+1. Connect your touch screen to your Mac. Some monitors, like the LG Smart Monitor Swing, only send touch over
+   **a USB-C cable that also carries video**, not over HDMI or DisplayPort.
 2. Install it with [Homebrew](https://brew.sh):
 
    ```sh
@@ -86,9 +87,12 @@ Then allow it as in step 3 and restart it with `launchctl kickstart -k gui/$(id 
 
 ## Works with
 
-Built for and tested on the **LG Smart Monitor Swing (32U889SA)** with an Apple Silicon Mac on macOS 27.
-Other screens and older macOS versions are untested and not supported. If you want to adapt it yourself, the
-[technical notes](docs/TECHNICAL.md) show what to change.
+Touch screens with the **MFTouch** touch controller (USB ID `284B:8301`). To check yours, plug it in and open
+**System Information** (hold Option and choose Apple menu > System Information), then look under **USB** for
+**MFTouch**.
+
+Tested on the **LG Smart Monitor Swing (32U889SA)** with an Apple Silicon Mac on macOS 27. Other touch controllers
+aren't supported yet; the [technical notes](docs/TECHNICAL.md) show what would need to change.
 
 Building it needs the Swift toolchain (Xcode Command Line Tools).
 
