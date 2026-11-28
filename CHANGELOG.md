@@ -2,6 +2,12 @@
 
 All notable changes to UR-PROLED are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [1.2.1] - 2026-11-28
+
+### Fixed
+- After a three-finger swipe left or right, single taps turned into right-clicks. macOS kept the Control key
+  held after the shortcut; every shortcut now releases its modifier keys afterwards.
+
 ## [1.2.0] - 2026-11-28
 
 ### Added
@@ -33,6 +39,7 @@ All notable changes to UR-PROLED are listed here. Versions follow [Semantic Vers
   three-finger swipes and four-finger gestures.
 - Runs at login, finds the touch monitor's screen by itself and reconnects after unplugging.
 
+[1.2.1]: https://github.com/thetreetk/UR-PROLED/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/thetreetk/UR-PROLED/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/thetreetk/UR-PROLED/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/thetreetk/UR-PROLED/releases/tag/v1.0.0
